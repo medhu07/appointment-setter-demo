@@ -1,0 +1,7 @@
+# Runtime dependencies. The setup checker uses only Python's standard library.
+google-auth>=2.38,<3
+google-auth-oauthlib>=1.2,<2
+requests>=2.32.3,<3
+python-dotenv>=1.0.1,<2
+tzdata>=2025.1
+waitress>=3.0.2,<4

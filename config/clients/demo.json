@@ -1,0 +1,34 @@
+{
+  "client_id": "demo-dental",
+  "business_name": "Demo Dental Clinic",
+  "timezone": "Asia/Kolkata",
+  "locale": "en",
+  "location": "Sample clinic address",
+  "support_contact": "Sample clinic reception",
+  "privacy_notice_url": "",
+  "calendar_provider": "google",
+  "booking_channel": "whatsapp",
+  "services": [
+    {"id": "consultation", "name": "Dental consultation", "duration_minutes": 30, "buffer_before_minutes": 0, "buffer_after_minutes": 10},
+    {"id": "cleaning", "name": "Teeth cleaning", "duration_minutes": 45, "buffer_before_minutes": 0, "buffer_after_minutes": 10},
+    {"id": "follow-up", "name": "Follow-up visit", "duration_minutes": 15, "buffer_before_minutes": 0, "buffer_after_minutes": 5}
+  ],
+  "weekly_hours": {
+    "monday": [["09:00", "13:00"], ["14:00", "17:00"]],
+    "tuesday": [["09:00", "13:00"], ["14:00", "17:00"]],
+    "wednesday": [["09:00", "13:00"], ["14:00", "17:00"]],
+    "thursday": [["09:00", "13:00"], ["14:00", "17:00"]],
+    "friday": [["09:00", "13:00"], ["14:00", "17:00"]],
+    "saturday": [["09:00", "13:00"]],
+    "sunday": []
+  },
+  "closed_dates": [],
+  "booking_rules": {
+    "slot_interval_minutes": 15,
+    "minimum_notice_minutes": 120,
+    "maximum_advance_days": 30,
+    "offer_expiry_minutes": 10,
+    "maximum_slots_per_message": 8,
+    "cancellation_notice_minutes": 120
+  }
+}

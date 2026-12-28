@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Appointment Setter · Interactive Demo</title>
+  <link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><span>Appointment Setter</span></div>
+    <span class="top-note">Interactive agency demo</span>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow">CUSTOMER BOOKING FLOW</div>
+      <h1>Let customers book while your team stays focused.</h1>
+      <p>Walk through a sample appointment from first message to calendar confirmation. The same booking engine can be configured for a clinic, salon, consultant, or other service business.</p>
+      <div class="notice"><span class="notice-dot"></span><span id="mode-notice">Sample data only. This preview sends no WhatsApp messages and makes no Google Calendar changes.</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="phone" aria-label="Customer chat demo">
+        <div class="phone-head">
+          <div class="avatar">D</div>
+          <div><strong id="business-name">Demo business</strong><small>Customer booking assistant · Demo</small></div>
+          <span class="live-dot" aria-label="Demo online"></span>
+        </div>
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+        <div class="quick-area"><div class="quick-label">TAP TO REPLY</div><div id="choices" class="choices"></div></div>
+        <div id="calendar-actions" class="calendar-actions" hidden>
+          <strong>Put this booking on your calendar</strong>
+          <a id="google-calendar-link" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+          <a id="ics-link" download="appointment.ics">Download calendar file</a>
+        </div>
+        <form id="date-form" class="composer" hidden>
+          <label for="date-input">Or choose a date</label>
+          <input id="date-input" type="date" required aria-label="Appointment date">
+          <button type="submit">Show times</button>
+        </form>
+        <form id="message-form" class="composer" hidden>
+          <input id="message-input" type="text" maxlength="254" autocomplete="off" aria-label="Your booking detail" required>
+          <button type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-title"><div><span class="eyebrow">CLINIC CONTROL</span><h2>Booking switch</h2></div><span class="panel-icon">⏻</span></div>
+          <p class="panel-copy">Turn booking off to show a closed reply. It stays off until you turn it on again.</p>
+          <div id="clinic-status" class="clinic-status">Loading…</div>
+          <button id="clinic-toggle" class="clinic-toggle" type="button" disabled>Change status</button>
+        </section>
+        <section class="panel calendar-panel">
+          <div class="panel-title"><div><span class="eyebrow">CALENDAR PREVIEW</span><h2 id="calendar-title">Sample calendar</h2></div><span class="panel-icon">▦</span></div>
+          <p class="panel-copy">Available times respond to opening hours, existing busy events, and new bookings.</p>
+          <div id="events" class="events"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><div><span class="eyebrow">REUSABLE SETUP</span><h2>Configured services</h2></div><span class="panel-icon">⌘</span></div>
+          <div id="services" class="services"></div>
+          <div class="setting-line"><span>Timezone</span><strong id="timezone">—</strong></div>
+        </section>
+
+        <section class="panel lead-panel">
+          <div class="panel-title"><div><span class="eyebrow">AGENCY CRM</span><h2>Save a client</h2></div><span class="panel-icon">✧</span></div>
+          <p class="panel-copy">Store a prospect’s contact details locally for follow-up. No message is sent.</p>
+          <form id="client-form" class="client-form">
+            <label>Name<input name="name" type="text" required minlength="2" maxlength="120" placeholder="Client name"></label>
+            <label>Email<input name="email" type="email" required maxlength="254" placeholder="client@example.com"></label>
+            <label>Phone<input name="phone" type="tel" required placeholder="+91 98765 43210"></label>
+            <button type="submit">Save client</button>
+            <div id="client-result" class="client-result" role="status"></div>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="footer"><span>Demo Dental Clinic is a replaceable example.</span><button id="reset-button" type="button">Reset sample bookings</button></footer>
+  </main>
+  <script src="/demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Secrets (keep only templates in version control)
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+*-credentials.json
+*-token.json
+service-account*.json
+
+# Local runtime and development files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.tmp/*
+!.tmp/.gitkeep
+data/*
+!data/.gitkeep
+*.log
+
+# Real client settings can contain private business information
+config/clients/*.json
+!config/clients/example.json
+!config/clients/demo.json
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
